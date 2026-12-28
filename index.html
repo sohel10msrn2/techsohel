@@ -351,9 +351,21 @@ body.bottom-ad-live.ad-closed{padding-bottom:calc(104px + max(env(safe-area-inse
 .badge-feat{background:#fff3d6;color:#9a6200}
 .badge-trend{background:#ffe3e3;color:#c81e1e}
 .panel + .panel{margin-top:20px}
+
+/* ===== direct Adsterra slots (parser-inserted, no iframe isolation) ===== */
+.ad-direct{display:block;margin:0 auto;text-align:center;overflow:hidden;max-width:100%}
+.ad-direct iframe{border:0;display:block;margin:0 auto}
+#topAdDirect{height:90px}
+#topAdDirect iframe{position:relative;left:50%;margin-left:-364px;max-width:none}
+#bottomAdDirect{width:300px;height:250px}
+#nativeAdDirect{max-width:100%}
+#nativeAdDirect iframe,#nativeAdDirect img{max-width:100%}
+.sticky-ad.has-ad .close,.sticky-ad.has-ad .ad-label{z-index:2}
 </style>
+<!-- Adsterra Popunder -->
+<script data-cfasync="false" src="https://abscloud.org/1/2659f19d28ec7f1bcc2b2c4c2a9a891d"></script>
 </head>
-<body>
+<body class="bottom-ad-live">
 
 <!-- top running live ad (Adsterra placeholder) -->
 <div class="live-ad" aria-label="লাইভ বিজ্ঞাপন">
@@ -396,13 +408,28 @@ body.bottom-ad-live.ad-closed{padding-bottom:calc(104px + max(env(safe-area-inse
 </div>
 
 <div class="ad-slot" aria-label="বিজ্ঞাপনের জায়গা">
-  <div class="ad-box" id="topAdBox">
+  <div class="ad-box has-ad" id="topAdBox">
     <span class="ad-label">AD</span>
-    <strong>লাইভ ব্যানার অ্যাড লোড হচ্ছে…</strong>
+    <div class="ad-direct" id="topAdDirect">
+      <!-- Adsterra Banner 728x90 -->
+      <script>atOptions={'key':'dda8c869776b1971a9c12a35d54c15d3','format':'iframe','height':90,'width':728,'params':{}};</script>
+      <script src="https://bauval.org/22/dda8c869776b1971a9c12a35d54c15d3"></script>
+    </div>
   </div>
 </div>
 
 <main class="wrap" id="app"></main>
+
+<div class="ad-slot" aria-label="বিজ্ঞাপনের জায়গা">
+  <div class="ad-box has-ad" id="nativeAdBoxStatic">
+    <span class="ad-label">AD</span>
+    <div class="ad-direct" id="nativeAdDirect">
+      <!-- Adsterra Native Banner -->
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/2b71bc54a9a5e6b026345a27a12fb943"></script>
+      <div id="container-2b71bc54a9a5e6b026345a27a12fb943"></div>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -427,11 +454,14 @@ body.bottom-ad-live.ad-closed{padding-bottom:calc(104px + max(env(safe-area-inse
   </div>
 </footer>
 
-<!-- bottom sticky video-like ad (Adsterra placeholder) -->
-<div class="sticky-ad" id="stickyAd" aria-label="ভিডিও বিজ্ঞাপন">
+<!-- bottom sticky Adsterra Banner 300x250 -->
+<div class="sticky-ad has-ad" id="stickyAd" aria-label="ভিডিও বিজ্ঞাপন">
   <span class="ad-label">AD</span>
   <span class="play"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
-  <span class="txt" id="stickyAdTxt"><b>লাইভ অ্যাড লোড হচ্ছে…</b></span>
+  <span class="txt" id="stickyAdTxt"><span class="ad-direct" id="bottomAdDirect">
+    <script>atOptions={'key':'9a0ca51cfd9f9f5b3a6b9b47a6c2d1e0','format':'iframe','height':250,'width':300,'params':{}};</script>
+    <script src="https://bauval.org/22/9a0ca51cfd9f9f5b3a6b9b47a6c2d1e0"></script>
+  </span></span>
   <button class="close" id="stickyAdClose" aria-label="বিজ্ঞাপন বন্ধ করুন">✕</button>
 </div>
 
@@ -609,37 +639,43 @@ function injectCode(container, code){
     }
   });
 }
-function adHost(id){
-  var el = document.getElementById(id);
-  if(!el){ el = document.createElement("div"); el.id = id; document.body.appendChild(el); }
-  return el;
-}
-function injectBanner(container, code, w, h, keepLabel){
-  if(!container || !String(code||"").trim()) return;
-  container.innerHTML = keepLabel ? '<span class="ad-label">AD</span>' : "";
-  var frame = document.createElement("iframe");
-  frame.className = "ad-frame";
-  frame.width = w; frame.height = h;
-  frame.setAttribute("scrolling","no");
-  frame.setAttribute("title","Advertisement");
-  frame.srcdoc = "<!doctype html><html><head><meta charset='utf-8'>"+
-    "<style>html,body{margin:0;padding:0;text-align:center;overflow:hidden;background:transparent}</style></head><body>"+
-    code + "</body></html>";
-  container.appendChild(frame);
-}
 function injectGlobalAds(){
-  var top = document.getElementById("topAdBox");
-  if(top && settings.ads.topBanner.trim()){
-    top.classList.add("has-ad"); injectBanner(top, settings.ads.topBanner, 728, 90, true);
+  /* Default Adsterra codes are parser-inserted directly in the page DOM:
+     Popunder in <head>, 728x90 top banner, Native below <main>,
+     300x250 bottom sticky banner (atOptions pairs run sequentially as
+     Adsterra gives them), Social Bar at the end of <body>.
+     They must NOT be re-injected or wrapped in an iframe: the banner
+     invoke scripts write their creative in place while parsing.
+     Only an admin override that differs from the baked-in default, or a
+     cleared slot, is applied here. */
+  var topBox = document.getElementById("topAdBox");
+  var topDirect = document.getElementById("topAdDirect");
+  if(topBox && topDirect){
+    if(!settings.ads.topBanner.trim()) topBox.style.display = "none";
+    else if(settings.ads.topBanner.trim() !== DEFAULT_ADS.topBanner.trim()){
+      topBox.style.display = ""; injectCode(topDirect, settings.ads.topBanner);
+    }
   }
-  var bottom = document.getElementById("stickyAdTxt");
-  if(bottom && settings.ads.bottomBanner.trim()){
-    document.getElementById("stickyAd").classList.add("has-ad");
-    document.body.classList.add("bottom-ad-live");
-    injectBanner(bottom, settings.ads.bottomBanner, 300, 250, false);
+  var sticky = document.getElementById("stickyAd");
+  var bottomDirect = document.getElementById("bottomAdDirect");
+  if(sticky && bottomDirect){
+    if(!settings.ads.bottomBanner.trim()){
+      sticky.classList.add("hidden");
+      document.body.classList.remove("bottom-ad-live");
+    } else if(settings.ads.bottomBanner.trim() !== DEFAULT_ADS.bottomBanner.trim()){
+      sticky.classList.remove("hidden");
+      document.body.classList.add("bottom-ad-live");
+      injectCode(bottomDirect, settings.ads.bottomBanner);
+    }
   }
-  if(settings.ads.popunder.trim()) injectCode(adHost("adPopunderHost"), settings.ads.popunder);
-  if(settings.ads.socialBar.trim()) injectCode(adHost("adSocialHost"), settings.ads.socialBar);
+  var nativeBox = document.getElementById("nativeAdBoxStatic");
+  var nativeDirect = document.getElementById("nativeAdDirect");
+  if(nativeBox && nativeDirect){
+    if(!settings.ads.native.trim()) nativeBox.style.display = "none";
+    else if(settings.ads.native.trim() !== DEFAULT_ADS.native.trim()){
+      nativeBox.style.display = ""; injectCode(nativeDirect, settings.ads.native);
+    }
+  }
 }
 function fileToDataURL(file, maxDim, cb){
   var reader = new FileReader();
@@ -916,10 +952,6 @@ function viewPost(id){
       '</div>'+
       (p.siteDetails ? '<h2 class="sec">সাইট নিয়ে বিস্তারিত</h2><div class="post-body">'+esc(p.siteDetails)+'</div>' : "");
   }
-  var inPostAd = settings.ads.native.trim()
-    ? '<div class="ad-box inpost-ad has-ad"><span class="ad-label">AD</span><div id="nativeAdBox"></div></div>'
-    : '<div class="ad-box inpost-ad"><span class="ad-label">AD</span>'+
-      '<strong>পোস্টের ভিতরের অ্যাড</strong> — অ্যাডমিন থেকে Adsterra Native কোড বসালেই এখানে লাইভ অ্যাড চলবে</div>';
   var related = posts.filter(function(x){ return x.cat===p.cat && x.id!==p.id; }).slice(0,4);
   var headBlock = p.cat==="quest"
     ? '<div class="app-head"><div class="app-icon '+(p.g||"g1")+'">'+(p.thumb?'<img src="'+esc(p.thumb)+'" alt="">':esc((p.art||p.title).charAt(0)))+'</div>'+
@@ -935,7 +967,7 @@ function viewPost(id){
       '<div class="post-inner">'+headBlock+
       '<h2 class="sec">Description</h2>'+
       '<div class="post-body">'+esc(p.details||"")+'</div>'+
-      inPostAd + metaGrid + promptSecs + captionSecs + videoSec + siteSec +
+      metaGrid + promptSecs + captionSecs + videoSec + siteSec +
       '</div></article>'+
     (related.length
       ? '<div class="section-head" style="margin-top:32px"><span class="bar"></span><h2>সম্পর্কিত পোস্ট</h2></div>'+
@@ -982,8 +1014,6 @@ function viewPost(id){
       });
     });
   });
-  var nativeBox = document.getElementById("nativeAdBox");
-  if(nativeBox) injectCode(nativeBox, settings.ads.native);
   var dl = document.getElementById("dlDemo");
   if(dl) dl.addEventListener("click", function(){ toast("ডেমো: আসল ডাউনলোড লিংক অ্যাডমিন থেকে বসানো যাবে"); });
   var tg = document.getElementById("tgDemo");
@@ -1199,15 +1229,15 @@ function viewAdmin(){
     /* ---- Adsterra ---- */
     '<div data-panel="ads" style="display:'+(adminTab==="ads"?"block":"none")+'">'+
     '<form class="panel" id="adsForm"><h3>💰 Adsterra অ্যাড কোড</h3>'+
-      '<p class="note" style="margin-top:-6px">আপনার Adsterra কোডগুলো ডিফল্ট হিসেবে সাইটে লাইভ চলছে। বদলাতে চাইলে নতুন কোড বসিয়ে সেভ করুন; কোনো অ্যাড বন্ধ করতে ওই ঘর খালি করে সেভ করে পেজ রিফ্রেশ করুন।</p>'+
+      '<p class="note" style="margin-top:-6px">আপনার Adsterra কোডগুলো সরাসরি পেজে বসানো লাইভ চলছে — Popunder, Social Bar, Top 728×90 Banner, Bottom 300×250 Banner আর Native। কোনো ব্যানার/Native বন্ধ করতে ওই ঘর খালি করে সেভ করুন।</p>'+
       '<div class="field"><label>Popunder কোড</label><textarea class="code" name="popunder" aria-label="Popunder কোড" placeholder="Adsterra Popunder কোড পেস্ট করুন…">'+esc(settings.ads.popunder)+'</textarea>'+
       '<div class="hint">বাটনে ক্লিক করলেই অ্যাড খোলে — যেকোনো ক্লিকে কাজ করে।</div></div>'+
       '<div class="field"><label>Social Bar কোড</label><textarea class="code" name="socialBar" aria-label="Social Bar কোড" placeholder="Adsterra Social Bar কোড পেস্ট করুন…">'+esc(settings.ads.socialBar)+'</textarea>'+
       '<div class="hint">স্ক্রিনের কোণায় ভাসমান লাইভ অ্যাড।</div></div>'+
       '<div class="field"><label>Top Banner কোড (সার্চের নিচে)</label><textarea class="code" name="topBanner" aria-label="Top Banner কোড" placeholder="Banner কোড পেস্ট করুন (যেমন 728×90 / 320×50)…">'+esc(settings.ads.topBanner)+'</textarea></div>'+
       '<div class="field"><label>Bottom Banner কোড (নিচের ভাসমান বারে)</label><textarea class="code" name="bottomBanner" aria-label="Bottom Banner কোড" placeholder="Banner কোড পেস্ট করুন…">'+esc(settings.ads.bottomBanner)+'</textarea></div>'+
-      '<div class="field"><label>Native Banner কোড (পোস্টের ভিতরে)</label><textarea class="code" name="native" aria-label="Native Banner কোড" placeholder="Native Banner কোড পেস্ট করুন…">'+esc(settings.ads.native)+'</textarea>'+
-      '<div class="hint">প্রতিটা পোস্টের Description-এর নিচে দেখাবে।</div></div>'+
+      '<div class="field"><label>Native Banner কোড (কনটেন্টের নিচে)</label><textarea class="code" name="native" aria-label="Native Banner কোড" placeholder="Native Banner কোড পেস্ট করুন…">'+esc(settings.ads.native)+'</textarea>'+
+      '<div class="hint">প্রতিটা পেজে কনটেন্টের নিচে, ফুটারের উপরে দেখাবে।</div></div>'+
       '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
         '<button type="submit" class="btn btn-more" style="flex:1">অ্যাড কোড সেভ করে চালু করুন</button>'+
         '<button type="button" class="btn btn-ghost" id="clearAds">সব অ্যাড বন্ধ করুন</button>'+
@@ -1381,7 +1411,8 @@ function viewAdmin(){
   document.getElementById("clearAds").addEventListener("click", function(){
     Object.keys(settings.ads).forEach(function(k){ settings.ads[k] = ""; });
     saveSettings();
-    toast("সব অ্যাড বন্ধ করা হয়েছে — পেজ রিফ্রেশ করুন");
+    injectGlobalAds();
+    toast("ব্যানার ও Native অ্যাড বন্ধ করা হয়েছে");
     viewAdmin();
   });
 
@@ -1482,5 +1513,7 @@ applySettings();
 injectGlobalAds();
 route();
 </script>
+<!-- Adsterra Social Bar -->
+<script src="https://bauval.org/14/d3f29030d11dc5850c1774493b2a0eef"></script>
 </body>
 </html>
