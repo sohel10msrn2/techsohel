@@ -439,84 +439,15 @@ body.bottom-ad-live.ad-closed{padding-bottom:calc(104px + max(env(safe-area-inse
 
 <script>
 "use strict";
-/* ============ sample data (own demo content) ============ */
+/* ============ site data (public posts) ============ */
 var CATS = {
   prompt:{label:"AI Prompt", bn:"প্রম্পট"},
   caption:{label:"Caption", bn:"ক্যাপশন"},
-  quest:{label:"Quest / Apps", bn:"অ্যাপ"}
+  trending:{label:"Trending",bn:"ট্রেন্ডিং"},quest:{label:"Quest / Apps", bn:"অ্যাপ"}
 };
-var SEED = [
- {id:"p1",cat:"prompt",featured:true,trending:true,title:"নিজের ছবিকে কার্টুন স্টাইলে বদলানোর AI প্রম্পট",art:"কার্টুন ছবি",g:"g1",date:"২৭ ডিসেম্বর ২০২৬",
-  details:"নিজের একটা পরিষ্কার ছবি আপলোড করে নিচের প্রম্পটটা বসালেই ছবিটা সুন্দর 3D কার্টুন স্টাইলে বদলে যাবে।\n\nটিপস: মুখ স্পষ্ট দেখা যায় এমন ছবি দিলে রেজাল্ট সবচেয়ে ভালো আসে। নিচে ৩টা আলাদা স্টাইলের প্রম্পট দেওয়া আছে — পছন্দমতো যেকোনো একটা কপি করে ব্যবহার করুন।",
-  prompts:[
-   "Transform this photo into a high-quality 3D cartoon animation style portrait. Keep the same face, hairstyle, outfit and pose exactly. Smooth Pixar-style rendering, soft studio lighting, vibrant colors, clean background, ultra detailed, 4K.",
-   "Convert this photo into a cute chibi cartoon character. Keep the same face and outfit. Big expressive eyes, soft pastel colors, clean white background, sticker style, ultra detailed.",
-   "Turn this photo into a hand-drawn anime illustration. Keep the same face, hairstyle and clothes. Clean line art, cel shading, bright colors, detailed background, high quality."
-  ],
-  video:"https://www.youtube.com/",
-  site:"Google Gemini", siteLink:"https://gemini.google.com/",
-  siteDetails:"Google Gemini হলো Google-এর AI অ্যাসিস্ট্যান্ট। এখানে ছবি আপলোড করে প্রম্পট লিখলেই AI ছবিটা এডিট করে নতুন স্টাইলে বানিয়ে দেয়। ফ্রি অ্যাকাউন্টেই প্রতিদিন অনেকগুলো ছবি বানানো যায়, ফোনের ব্রাউজার থেকেই ব্যবহার করা যায়।"},
- {id:"p2",cat:"prompt",title:"ঢাকার রাতের শহর — সিনেমাটিক AI ছবির প্রম্পট",art:"ঢাকার রাত",g:"g4",date:"২৬ ডিসেম্বর ২০২৬",
-  details:"রাতের ঢাকা শহরের সিনেমাটিক ছবি বানাতে এই প্রম্পটটা ব্যবহার করুন। রিকশা, নিয়ন আলো আর বৃষ্টিভেজা রাস্তা — সব একসাথে।\n\nথাম্বনেইল বা ওয়ালপেপার হিসেবে দারুণ মানাবে।",
-  prompts:["Cinematic night street of Dhaka city after rain, colorful rickshaws, neon shop signs with Bengali glow, wet road reflections, moody blue and orange lighting, photorealistic, ultra detailed, 16:9 composition."],
-  video:"", site:"", siteLink:"", siteDetails:""},
- {id:"p3",cat:"prompt",title:"গ্রামের সকালের দৃশ্য বানানোর প্রম্পট",art:"গ্রামের সকাল",g:"g6",date:"২৬ ডিসেম্বর ২০২৬",
-  details:"সবুজ ধানক্ষেত, কুয়াশা আর সূর্যোদয় — গ্রামবাংলার শান্ত সকালের ছবি এক ক্লিকে।\n\nফেসবুক পোস্ট বা ভিডিওর ব্যাকগ্রাউন্ড হিসেবে ব্যবহার করতে পারেন।",
-  prompts:["Peaceful Bangladeshi village morning, green paddy fields, light fog, golden sunrise, a small pond reflecting the sky, palm trees, a farmer walking on a narrow path, photorealistic, warm colors, ultra detailed."],
-  video:"", site:"", siteLink:"", siteDetails:""},
- {id:"p4",cat:"prompt",featured:true,title:"নিজেকে সুপারহিরো বানানোর মজার প্রম্পট",art:"সুপারহিরো",g:"g3",date:"২৫ ডিসেম্বর ২০২৬",
-  details:"নিজের ছবি দিয়ে সুপারহিরো লুক বানান! কেপ, শহরের ছাদ আর ড্রামাটিক আকাশসহ পুরো সিনেমার পোস্টারের মতো ছবি পাবেন।",
-  prompts:[
-   "Turn the person in this photo into a superhero movie poster. Keep the same face. Heroic pose on a city rooftop at sunset, flowing cape, dramatic clouds, cinematic lighting, blockbuster poster style, ultra detailed.",
-   "Make this person a comic-book superhero illustration, same face and hairstyle, bold ink outlines, halftone dots, action pose, vibrant primary colors, vintage comic cover style."
-  ],
-  video:"https://www.youtube.com/",
-  site:"Google Gemini", siteLink:"https://gemini.google.com/",
-  siteDetails:"এই প্রম্পটটা Google Gemini-তে ছবিসহ দিলেই সবচেয়ে ভালো রেজাল্ট আসে। ছবি আপলোড করে প্রম্পট পেস্ট করুন, কয়েক সেকেন্ডেই পোস্টার তৈরি।"},
- {id:"p5",cat:"prompt",title:"ঈদের শুভেচ্ছা কার্ড ডিজাইনের প্রম্পট",art:"ঈদ কার্ড",g:"g2",date:"২৪ ডিসেম্বর ২০২৬",
-  details:"পরিবার-বন্ধুদের পাঠানোর মতো সুন্দর ঈদ শুভেচ্ছা কার্ড বানান এই প্রম্পট দিয়ে। মসজিদের সিলুয়েট, চাঁদ আর সোনালি অলংকরণসহ।",
-  prompts:["Elegant Eid greeting card design, mosque silhouette at dusk, crescent moon and stars, golden Islamic geometric ornaments, deep teal and gold color palette, premium festive look, centered composition with empty space for text."],
-  video:"", site:"", siteLink:"", siteDetails:""},
- {id:"p6",cat:"prompt",title:"পুরনো ছবি নতুন করার রিস্টোর প্রম্পট",art:"ছবি রিস্টোর",g:"g5",date:"২৩ ডিসেম্বর ২০২৬",
-  details:"বাবা-মায়ের পুরনো ঝাপসা ছবি আবার পরিষ্কার ও রঙিন করুন। এই প্রম্পটে ছবির আসল মুখ ঠিক রেখে শুধু মান বাড়ানো হয়।",
-  prompts:["Restore and colorize this old photo. Remove scratches, dust and blur, sharpen details, natural skin tones, keep the original faces and composition unchanged, high resolution, photorealistic result."],
-  video:"", site:"", siteLink:"", siteDetails:""},
- {id:"c1",cat:"caption",featured:true,title:"ফেসবুক প্রোফাইল ছবির জন্য সেরা বাংলা ক্যাপশন",art:"প্রোফাইল ক্যাপশন",g:"g3",date:"২৭ ডিসেম্বর ২০২৬",
-  details:"প্রোফাইল ছবি বদলালে মানানসই একটা ক্যাপশন চাই-ই। নিচের যেকোনো একটা পছন্দ করে কপি করুন বাটনে চাপ দিলেই কপি হয়ে যাবে।",
-  captions:["নিজেকে বদলানোর চেষ্টা নয়, নিজেকে চেনার চেষ্টা করছি।","হাসিটা ছোট, কিন্তু গল্পটা অনেক বড়।","আমি যেমন, তেমনই ঠিক আছি — বাকিটা সময় বলবে।","চুপচাপ থাকা মানেই দুর্বল নয়, মাঝে মাঝে সেটাই সবচেয়ে বড় উত্তর।","নিজের গতিতে চলি, কারো সাথে প্রতিযোগিতা নেই।"],
-  video:"", site:"", siteLink:"", siteDetails:""},
- {id:"c2",cat:"caption",title:"ভালোবাসার মানুষকে পাঠানোর মিষ্টি ক্যাপশন",art:"ভালোবাসা",g:"g1",date:"২৬ ডিসেম্বর ২০২৬",
-  details:"প্রিয় মানুষটাকে হঠাৎ করে একটা মিষ্টি লাইন পাঠিয়ে চমকে দিন। ছবির ক্যাপশন হিসেবেও ব্যবহার করা যাবে।",
-  captions:["তুমি পাশে থাকলে সাধারণ দিনটাও উৎসব মনে হয়।","হাজার মানুষের ভিড়ে চোখ শুধু তোমাকেই খোঁজে।","ভালোবাসা মানে প্রতিদিন নতুন করে তোমাকেই বেছে নেওয়া।","তোমার হাসি আমার সবচেয়ে প্রিয় ঠিকানা।"],
-  video:"", site:"", siteLink:"", siteDetails:""},
- {id:"c3",cat:"caption",title:"কষ্টের স্ট্যাটাস — মন খারাপের দিনের ক্যাপশন",art:"কষ্টের স্ট্যাটাস",g:"g4",date:"২৫ ডিসেম্বর ২০২৬",
-  details:"মন খারাপের দিনে নিজের অনুভূতিটা কথায় প্রকাশ করতে এই লাইনগুলো কাজে আসবে।",
-  captions:["সবাই হাসি দেখে, কেউ রাত জাগাটা দেখে না।","কিছু কষ্ট শব্দে বলা যায় না, শুধু সহ্য করা যায়।","যাকে সবচেয়ে বেশি বিশ্বাস করেছিলাম, সেখান থেকেই শিখলাম সবচেয়ে বেশি।","ভালো আছি — এই দুইটা শব্দই সবচেয়ে বড় মিথ্যা মাঝে মাঝে।"],
-  video:"", site:"", siteLink:"", siteDetails:""},
- {id:"c4",cat:"caption",title:"বন্ধুত্ব নিয়ে মজার ও আবেগের ক্যাপশন",art:"বন্ধুত্ব",g:"g2",date:"২৪ ডিসেম্বর ২০২৬",
-  details:"বন্ধুদের সাথে তোলা ছবিতে বসানোর মতো ক্যাপশন। ট্যাগ করে দিলে আড্ডা জমে উঠবে নিশ্চিত।",
-  captions:["বন্ধু মানে পরিবার, যেটা আমরা নিজেরা বেছে নিই।","টাকা থাকুক বা না থাকুক, বন্ধুরা থাকলেই আড্ডা জমে।","পুরনো বন্ধু, নতুন গল্প — প্রতিবারই একই হাসি।","বিপদে যে পাশে দাঁড়ায়, সেই আসল বন্ধু।"],
-  video:"", site:"", siteLink:"", siteDetails:""},
- {id:"a1",cat:"quest",trending:true,featured:true,title:"Photo Editor Pro — ছবি এডিটের সহজ অ্যাপ",art:"Photo",g:"g1",date:"২৭ ডিসেম্বর ২০২৬",
-  details:"ফিল্টার, ব্যাকগ্রাউন্ড বদল আর টেক্সট বসানো — সব এক অ্যাপে। হালকা সাইজের এই এডিটরটা পুরনো ফোনেও মসৃণ চলে।\n\nডাউনলোড বাটনে চাপ দিলে সরাসরি ডাউনলোড পেজে যাবেন।",
-  developer:"Demo Studio",version:"3.2.1",size:"24 MB",updated:"২০ ডিসেম্বর ২০২৬",downloads:"৫ লাখ+",
-  download:"",video:"", site:"", siteLink:"", siteDetails:""},
- {id:"a2",cat:"quest",trending:true,title:"Bangla Keyboard Plus — দ্রুত বাংলা লেখার কিবোর্ড",art:"কিবোর্ড",g:"g6",date:"২৬ ডিসেম্বর ২০২৬",
-  details:"অভ্র ও ফোনেটিক — দুইভাবেই বাংলা লেখা যায়। স্মার্ট সাজেশন থাকায় লেখা হয় দ্বিগুণ দ্রুত।",
-  developer:"Demo Labs",version:"5.0.4",size:"18 MB",updated:"১৮ ডিসেম্বর ২০২৬",downloads:"১০ লাখ+",
-  download:"",video:"", site:"", siteLink:"", siteDetails:""},
- {id:"a3",cat:"quest",title:"Video Downloader HD — ভিডিও সেভ করার অ্যাপ",art:"Video",g:"g3",date:"২৫ ডিসেম্বর ২০২৬",
-  details:"পছন্দের ভিডিও HD মানে সেভ করে অফলাইনে দেখুন। লিংক পেস্ট করলেই ডাউনলোড শুরু।",
-  developer:"Demo Media",version:"2.7.0",size:"15 MB",updated:"১৫ ডিসেম্বর ২০২৬",downloads:"২ লাখ+",
-  download:"",video:"https://www.youtube.com/", site:"", siteLink:"", siteDetails:""},
- {id:"a4",cat:"quest",title:"Namaz Time BD — নামাজের সময় ও কিবলা কম্পাস",art:"নামাজ",g:"g5",date:"২৪ ডিসেম্বর ২০২৬",
-  details:"বাংলাদেশের সব জেলার নামাজের সঠিক সময়, আজানের অ্যালার্ম আর কিবলার দিক — ইন্টারনেট ছাড়াই।",
-  developer:"Demo Studio",version:"4.1.2",size:"12 MB",updated:"১০ ডিসেম্বর ২০২৬",downloads:"৮ লাখ+",
-  download:"",video:"", site:"", siteLink:"", siteDetails:""}
-];
-
+var SEED = [{id:"russian-site",cat:"trending",trending:true,featured:true,title:"রাশিয়ান সাইট থেকে ১০০ থেকে ৫০০ টাকা",thumb:"/IMG_20261230_195500_778_3_6h2w.jpg",art:"রাশিয়ান সাইট",g:"g1",date:"৩০ ডিসেম্বর ২০২৬",details:"রাশিয়ান একটি সাইট নিয়ে বিস্তারিত জানানো হয়েছে। "+"সাইটটি কীভাবে কাজ করে, কী ধরনের কাজ পাওয়া যায়, কাজ শেষে কীভাবে "+"পয়েন্ট বা ব্যালেন্স জমে এবং টাকা তোলার নিয়ম কী — সব ধাপে ধাপে "+"বুঝিয়ে দেওয়া হয়েছে। ১০০ থেকে ৫০০ টাকার অঙ্কটি কাজের পরিমাণ ও "+"সাইটের নিয়ম অনুযায়ী কম-বেশি হতে পারে; এটি নিশ্চিত আয়ের "+"প্রতিশ্রুতি নয়। কাজের আগে শর্তাবলি পড়ুন, ব্যক্তিগত তথ্যে সতর্ক "+"থাকুন, অগ্রিম টাকা চাইলে যাচাই না করে পাঠাবেন না। বিস্তারিত গাইড "+"ও আপডেট পেতে টেলিগ্রাম পোস্টটি দেখুন। সতর্কতা: এই পোস্ট শুধু "+"শিক্ষামূলক ও তথ্যমূলক। কোনো আয়ের গ্যারান্টি নেই; ফলাফল ব্যক্তি, "+"কাজ ও তৃতীয় পক্ষের নিয়মের ওপর নির্ভর করে।",video:"",site:"Telegram - Tech Sohel",siteLink:"https://t.me/teachsohel/1238",siteDetails:"বিস্তারিত: https://t.me/teachsohel/1238"},{id:"sm-automation",cat:"quest",trending:true,featured:true,title:"SM Automation - Latest Update",art:"SM AUTOMATION Latest Update",g:"g5",date:"৩০ ডিসেম্বর ২০২৬",details:"SM Automation-এর সর্বশেষ "+"আপডেটেড সংস্করণ এসে গেছে। এই অ্যাপ দিয়ে PR.SOCIAL-এ আনলিমিটেড "+"কাজ করিয়ে কাজ অনুযায়ী ইনকাম করতে পারবেন — যত বেশি কাজ সম্পন্ন "+"করবেন, কাজের ধরন ও পরিমাণ অনুযায়ী আয়ের সুযোগ তত বাড়তে পারে। "+"অ্যাপে পাবেন সহজ ইন্টারফেস, দ্রুত কাজ শুরু, PR.SOCIAL-এর কাজ "+"এক জায়গা থেকে সামলানো এবং স্থিতিশীল অভিজ্ঞতা। শুরু করতে অ্যাপ "+"ডাউনলোড করে PR.SOCIAL অ্যাকাউন্টে লগইন করুন, কাজ বেছে নির্দেশনা "+"অনুযায়ী সম্পন্ন করুন; আগে প্রতিটি কাজের নিয়ম পড়ে নিন। "+"সতর্কতা: এই বিবরণ শুধু শিক্ষামূলক। কোনো আয়ের গ্যারান্টি নেই; "+"ফলাফল কাজের পরিমাণ ও PR.SOCIAL-এর নিয়মের ওপর নির্ভর করে। "+"তৃতীয় পক্ষের শর্ত মেনে চলুন।",developer:"Tech Sohel",version:"Latest Update",size:"-",updated:"৩০ ডিসেম্বর ২০২৬",downloads:"-",download:"#",video:"",site:"PR.SOCIAL",siteLink:"",siteDetails:"SM Automation দিয়ে PR.SOCIAL-এর কাজ সামলানো যায়।"}];
 /* ============ storage ============ */
-var KEY = "technabil-demo-posts-v2";
+var KEY = "techsohel-posts-v3";
 function loadPosts(){
   try{
     var raw = localStorage.getItem(KEY);
@@ -1013,7 +944,7 @@ function viewPost(id){
     });
   });
   var dl = document.getElementById("dlDemo");
-  if(dl) dl.addEventListener("click", function(){ toast("ডেমো: আসল ডাউনলোড লিংক অ্যাডমিন থেকে বসানো যাবে"); });
+  if(dl) dl.addEventListener("click", function(){ toast("ডাউনলোড লিংক শীঘ্রই দেওয়া হবে"); });
   var tg = document.getElementById("tgDemo");
   if(tg) tg.addEventListener("click", function(){ toast("ডেমো: Telegram চ্যানেলের লিংক পরে বসানো হবে"); });
   bindSearchForms();
@@ -1513,5 +1444,5 @@ route();
 </script>
 <!-- Adsterra Social Bar -->
 <script src="https://bauval.org/14/d3f29030d11dc5850c1774493b2a0eef"></script>
-</body>
+<script>(function(){function fb(id,w,h){var b=document.getElementById(id);if(!b||b.querySelector("iframe,img"))return;var s=b.querySelector("script[src]");var m=s&&s.src.match(/([a-f0-9]{32})/);if(!m)return;var key=m[1];b.classList.remove("ad-empty");var f=document.createElement("iframe");f.width=w;f.height=h;f.style.border="0";f.scrolling="no";f.srcdoc="<body style='margin:0'><scr"+"ipt>atOptions={key:'"+key+"',format:'iframe',height:"+h+",width:"+w+",params:{}};</scr"+"ipt>"+"<scr"+"ipt src='https://www.highperformanceformat.com/"+key+"/invoke.js'></scr"+"ipt></body>";b.appendChild(f);}setTimeout(function(){fb("topAdBox",728,90);fb("bottomAdBox",300,250);},4000);})();</script></body>
 </html>
