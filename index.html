@@ -131,7 +131,7 @@ header::after{content:"";display:block;height:4px;background:var(--grad)}
 .btn-ghost{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
 .btn:disabled{opacity:.65;cursor:wait}
 
-/* ===== Trending Apps: horizontal cards ===== */
+/* ===== Apps: horizontal cards ===== */
 .app-row{display:flex;gap:13px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .app-row .app-card{flex:0 0 148px;scroll-snap-align:start}
 @media(min-width:921px){.app-row{flex-wrap:wrap;overflow:visible}.app-row .app-card{flex:1 1 150px}}
@@ -443,11 +443,11 @@ body.bottom-ad-live.ad-closed{padding-bottom:calc(104px + max(env(safe-area-inse
 var CATS = {
   prompt:{label:"AI Prompt", bn:"প্রম্পট"},
   caption:{label:"Caption", bn:"ক্যাপশন"},
-  trending:{label:"Trending",bn:"ট্রেন্ডিং"},quest:{label:"Quest / Apps", bn:"অ্যাপ"}
+  post:{label:"Post",bn:"পোস্ট"},quest:{label:"Quest / Apps", bn:"অ্যাপ"}
 };
-var SEED = [{id:"russian-site",cat:"trending",trending:true,featured:true,title:"রাশিয়ান সাইট থেকে ১০০ থেকে ৫০০ টাকা",thumb:"/IMG_20261230_195500_778_3_6h2w.jpg",art:"রাশিয়ান সাইট",g:"g1",date:"৩০ ডিসেম্বর ২০২৬",details:"রাশিয়ান একটি সাইট নিয়ে বিস্তারিত জানানো হয়েছে। "+"সাইটটি কীভাবে কাজ করে, কী ধরনের কাজ পাওয়া যায়, কাজ শেষে কীভাবে "+"পয়েন্ট বা ব্যালেন্স জমে এবং টাকা তোলার নিয়ম কী — সব ধাপে ধাপে "+"বুঝিয়ে দেওয়া হয়েছে। ১০০ থেকে ৫০০ টাকার অঙ্কটি কাজের পরিমাণ ও "+"সাইটের নিয়ম অনুযায়ী কম-বেশি হতে পারে; এটি নিশ্চিত আয়ের "+"প্রতিশ্রুতি নয়। কাজের আগে শর্তাবলি পড়ুন, ব্যক্তিগত তথ্যে সতর্ক "+"থাকুন, অগ্রিম টাকা চাইলে যাচাই না করে পাঠাবেন না। বিস্তারিত গাইড "+"ও আপডেট পেতে টেলিগ্রাম পোস্টটি দেখুন। সতর্কতা: এই পোস্ট শুধু "+"শিক্ষামূলক ও তথ্যমূলক। কোনো আয়ের গ্যারান্টি নেই; ফলাফল ব্যক্তি, "+"কাজ ও তৃতীয় পক্ষের নিয়মের ওপর নির্ভর করে।",video:"",site:"Telegram - Tech Sohel",siteLink:"https://t.me/teachsohel/1238",siteDetails:"বিস্তারিত: https://t.me/teachsohel/1238"}];
+var SEED = [{id:"pr-social-automation",cat:"post",featured:true,title:"মোবাইল দিয়ে টাকা ইনকাম ২০২৬ | PR.SOCIAL Automation দিয়ে সহজে কাজ করুন",thumb:"/PR.SOCIAL_Automation_Income_Explained_5_cj3m.png",art:"",g:"g1",date:"৩০ ডিসেম্বর ২০২৬",details:"PR.SOCIAL-এ কাজ করার পাশাপাশি আমাদের automation ব্যবহার করলে কাজটি background-এ চলতে থাকে, ফলে মোবাইল দিয়ে সহজে কাজ পরিচালনা করা যায়। পুরো পদ্ধতি, সেটআপ ও কাজের ধাপ ভিডিওতে বিস্তারিতভাবে বুঝিয়ে দেওয়া হয়েছে। ভিডিওটি দেখতে YouTube-এ এই পোস্টের title লিখে search করুন: মোবাইল দিয়ে টাকা ইনকাম ২০২৬ | PR.SOCIAL Automation দিয়ে সহজে কাজ করুন। Site link: https://pr.social/?ref=4f5cbeab । App link (automation): এখনো আসেনি / Coming soon — app link পরে যোগ করা হবে। Disclaimer: এখানে কোনো income-এর guarantee দেওয়া হচ্ছে না; ফলাফল ব্যক্তি, কাজ ও সময় অনুযায়ী ভিন্ন হতে পারে।",video:"",site:"PR.SOCIAL",siteLink:"https://pr.social/?ref=4f5cbeab",siteDetails:"Site link: https://pr.social/?ref=4f5cbeab । App link (automation): এখনো আসেনি / Coming soon — link পাওয়া গেলে এখানে পরে যোগ করা হবে। YouTube-এ পোস্টের title search করে ভিডিওটি দেখুন। কোনো income-এর guarantee নেই।"},{id:"russian-site",cat:"post",featured:true,title:"রাশিয়ান সাইট থেকে ১০০ থেকে ৫০০ টাকা",thumb:"/IMG_20261230_195500_778_3_6h2w.jpg",art:"রাশিয়ান সাইট",g:"g1",date:"৩০ ডিসেম্বর ২০২৬",details:"রাশিয়ান একটি সাইট নিয়ে বিস্তারিত জানানো হয়েছে। "+"সাইটটি কীভাবে কাজ করে, কী ধরনের কাজ পাওয়া যায়, কাজ শেষে কীভাবে "+"পয়েন্ট বা ব্যালেন্স জমে এবং টাকা তোলার নিয়ম কী — সব ধাপে ধাপে "+"বুঝিয়ে দেওয়া হয়েছে। ১০০ থেকে ৫০০ টাকার অঙ্কটি কাজের পরিমাণ ও "+"সাইটের নিয়ম অনুযায়ী কম-বেশি হতে পারে; এটি নিশ্চিত আয়ের "+"প্রতিশ্রুতি নয়। কাজের আগে শর্তাবলি পড়ুন, ব্যক্তিগত তথ্যে সতর্ক "+"থাকুন, অগ্রিম টাকা চাইলে যাচাই না করে পাঠাবেন না। বিস্তারিত গাইড "+"ও আপডেট পেতে টেলিগ্রাম পোস্টটি দেখুন। সতর্কতা: এই পোস্ট শুধু "+"শিক্ষামূলক ও তথ্যমূলক। কোনো আয়ের গ্যারান্টি নেই; ফলাফল ব্যক্তি, "+"কাজ ও তৃতীয় পক্ষের নিয়মের ওপর নির্ভর করে।",video:"",site:"Telegram - Tech Sohel",siteLink:"https://t.me/teachsohel/1238",siteDetails:"বিস্তারিত: https://t.me/teachsohel/1238"}];
 /* ============ storage ============ */
-var KEY = "techsohel-posts-v4";
+var KEY = "techsohel-posts-v5";
 function loadPosts(){
   try{
     var raw = localStorage.getItem(KEY);
@@ -609,7 +609,7 @@ function thumbHTML(p, cls){
   var inner = p.thumb
     ? '<img src="'+esc(p.thumb)+'" alt="'+esc(p.title)+'">'
     : '<span class="art">'+esc(p.art || p.title.slice(0,14))+'</span>';
-  var flag = p.trending ? '<span class="flag-tag">🔥 Trending</span>' : (p.featured ? '<span class="flag-tag">⭐ Featured</span>' : "");
+  var flag = p.trending ? '<span class="flag-tag">📌 Post</span>' : (p.featured ? '<span class="flag-tag">⭐ Featured</span>' : "");
   return '<div class="thumb '+(p.g||"g1")+' '+(cls||"")+'"><span class="cat-tag">'+esc(CATS[p.cat].label)+'</span>'+flag+inner+'</div>';
 }
 function cardHTML(p){
@@ -751,7 +751,7 @@ function viewHome(){
       '<div class="grid">'+shown.map(cardHTML).join("")+'</div>'+
       (homeShown < list.length
         ? '<div class="more-row"><button class="btn btn-more" id="moreBtn">আরও পোস্ট দেখুন</button></div>' : "")+
-      '<div class="section-head" style="margin-top:34px"><span class="bar"></span><h2>Trending Apps</h2>'+
+      '<div class="section-head" style="margin-top:34px"><span class="bar"></span><h2>Apps</h2>'+
       '<span class="count"><a href="#/apps">সব অ্যাপ →</a></span></div>'+
       '<div class="app-row">'+apps.map(appCardHTML).join("")+'</div>'+
     '</div>'+sidebarHTML()+'</div>';
@@ -1022,7 +1022,7 @@ function adminListHTML(filterText, filterCat){
   return list.map(function(p){
     var th = p.thumb ? '<img src="'+esc(p.thumb)+'" alt="">' : esc((p.art||"ট").charAt(0));
     var badges = (p.featured ? '<span class="badge badge-feat">⭐ Featured</span>' : "") +
-                 (p.trending ? '<span class="badge badge-trend">🔥 Trending</span>' : "");
+                 (p.trending ? '<span class="badge badge-trend">📌 Post</span>' : "");
     return '<div class="admin-item"><span class="recent-thumb '+(p.g||"g1")+'">'+th+'</span>'+
       '<div class="t"><b>'+esc(p.title)+badges+'</b><span>'+esc(CATS[p.cat].label)+' • '+esc(p.date||"")+'</span></div>'+
       '<a class="icon-btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#/post/'+esc(p.id)+'">দেখুন</a>'+
@@ -1059,7 +1059,7 @@ function viewAdmin(){
       '<div class="stat-card"><div class="num">'+inCat("prompt").length+'</div><div class="lbl">AI Prompt</div></div>'+
       '<div class="stat-card"><div class="num">'+inCat("caption").length+'</div><div class="lbl">Caption</div></div>'+
       '<div class="stat-card"><div class="num">'+inCat("quest").length+'</div><div class="lbl">Apps</div></div>'+
-      '<div class="stat-card"><div class="num">'+posts.filter(function(p){return p.trending;}).length+'</div><div class="lbl">🔥 Trending</div></div>'+
+      '<div class="stat-card"><div class="num">'+posts.filter(function(p){return p.trending;}).length+'</div><div class="lbl">📌 Post</div></div>'+
     '</div>'+
     '<div class="admin-tabs">'+tabBtns+'</div>'+
 
@@ -1084,7 +1084,7 @@ function viewAdmin(){
       '</div>'+
       '<div class="form-row" style="margin-bottom:13px">'+
         '<label class="check-row"><input type="checkbox" name="featured" aria-label="Featured" '+(e && e.featured ? "checked":"")+'><span>⭐ Featured<small>হোমপেজের উপরে দেখাবে</small></span></label>'+
-        '<label class="check-row"><input type="checkbox" name="trending" aria-label="Trending" '+(e && e.trending ? "checked":"")+'><span>🔥 Trending<small>Trending ব্যাজ + অ্যাপ হলে Trending Apps-এ</small></span></label>'+
+        '<label class="check-row"><input type="checkbox" name="trending" aria-label="Trending" '+(e && e.trending ? "checked":"")+'><span>📌 Post<small>Trending ব্যাজ + অ্যাপ হলে Apps-এ</small></span></label>'+
       '</div>'+
       '<div class="field"><label>Description / বিস্তারিত</label><textarea name="details" aria-label="Description" placeholder="পোস্টের বিস্তারিত লিখুন…">'+val("details")+'</textarea></div>'+
       '<div class="field"><label>Prompt 1 (প্রম্পট পোস্টের জন্য)</label><textarea name="prompt1" aria-label="Prompt 1" placeholder="প্রথম AI প্রম্পট লিখুন…">'+esc(pr[0]||"")+'</textarea></div>'+
