@@ -737,7 +737,7 @@ menuPanel.addEventListener("click", function(){
 var homeShown = 4;
 function viewHome(){
   setActiveNav("home");
-  var list = inCat("prompt").concat(inCat("caption"));
+  var list = posts.filter(function(p){return p.cat!=="quest";});
   var shown = list.slice(0, homeShown);
   var featured = posts.filter(function(p){ return p.featured && p.cat !== "quest"; }).slice(0,4);
   var trendApps = inCat("quest").filter(function(p){ return p.trending; });
