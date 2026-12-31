@@ -152,7 +152,7 @@
   }
   function onClickCapture(ev) {
     if (isAdmin() || ev.__tsGate !== undefined) return;
-    var ov = overlayOf(ev.target); var dl = null; try { var els = document.elementsFromPoint ? document.elementsFromPoint(ev.clientX, ev.clientY) : [ev.target]; for (var di = 0; di < els.length && !dl; di++) { if (els[di].closest) dl = els[di].closest('a.dl-btn, a[href*="drive.google.com"]'); } } catch (e) {} if (dl && dlCount < 2) { dlCount++; try { dl.textContent = '🔒 বিজ্ঞাপন ক্লিক ' + dlCount + '/2 — আবার ডাউনলোড বাটনে ক্লিক করুন'; } catch (e) {} if (count >= LIMIT) { count = 0; exhausted = false; mark(); setTimeout(rearmPopunder, 50); } } else if (dl) { try { dl.textContent = '⬇️ ডাউনলোড আনলক হয়েছে — Google Drive খুলছে…'; } catch (e) {} }
+    var ov = overlayOf(ev.target); var dl = null; try { var els = document.elementsFromPoint ? document.elementsFromPoint(ev.clientX, ev.clientY) : [ev.target]; for (var di = 0; di < els.length && !dl; di++) { if (els[di].closest) dl = els[di].closest('a.dl-btn, a[href*="drive.google.com"]'); } } catch (e) {} if (dl && dlCount < 2) { dlCount++; ev.preventDefault(); try { dl.textContent = '🔒 বিজ্ঞাপন ক্লিক ' + dlCount + '/2 — আবার ডাউনলোড বাটনে ক্লিক করুন'; } catch (e) {} if (count >= LIMIT) { count = 0; exhausted = false; mark(); setTimeout(rearmPopunder, 50); } } else if (dl) { try { dl.textContent = '⬇️ ডাউনলোড আনলক হয়েছে — Google Drive খুলছে…'; } catch (e) {} }
     if (count < LIMIT) {
       ev.__tsGate = true;
       count++; mark();
