@@ -145,14 +145,14 @@
       if (el === document.body || el === document.documentElement) continue;
       var target = (el.closest && el.closest('a[href],button')) || el;
       var ev = new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: x, clientY: y });
-      ev.__tsGate = false; if (typeof dlCount !== 'undefined' && dlCount < 2 && target.closest && target.closest('a[href*="drive.google.com"]')) ev.preventDefault();
+      ev.__tsGate = false; if (window.__tsDlLocked && target.closest && target.closest('a[href*="drive.google.com"]')) ev.preventDefault();
       target.dispatchEvent(ev);
       return;
     }
   }
   function onClickCapture(ev) {
     if (isAdmin() || ev.__tsGate !== undefined) return;
-    var ov = overlayOf(ev.target); var dl = null; try { var els = document.elementsFromPoint ? document.elementsFromPoint(ev.clientX, ev.clientY) : [ev.target]; for (var di = 0; di < els.length && !dl; di++) { if (els[di].closest) dl = els[di].closest('a.dl-btn, a[href*="drive.google.com"]'); } } catch (e) {} if (dl && dlCount < 2) { dlCount++; ev.preventDefault(); try { dl.textContent = '🔒 বিজ্ঞাপন ক্লিক ' + dlCount + '/2 — আবার ডাউনলোড বাটনে ক্লিক করুন'; } catch (e) {} if (count >= LIMIT) { count = 0; exhausted = false; mark(); setTimeout(rearmPopunder, 50); } } else if (dl) { try { dl.textContent = '⬇️ ডাউনলোড আনলক হয়েছে — Google Drive খুলছে…'; } catch (e) {} }
+    var ov = overlayOf(ev.target); var dl = null; try { var els = document.elementsFromPoint ? document.elementsFromPoint(ev.clientX, ev.clientY) : [ev.target]; for (var di = 0; di < els.length && !dl; di++) { if (els[di].closest) dl = els[di].closest('a.dl-btn, a[href*="drive.google.com"]'); } } catch (e) {} if (dl && dlCount < 2) { dlCount++; ev.preventDefault(); window.__tsDlLocked = true; try { dl.textContent = '🔒 বিজ্ঞাপন ক্লিক ' + dlCount + '/2 — আবার ডাউনলোড বাটনে ক্লিক করুন'; } catch (e) {} if (count >= LIMIT) { count = 0; exhausted = false; mark(); setTimeout(rearmPopunder, 50); } } else if (dl) { window.__tsDlLocked = false; try { dl.textContent = '⬇️ ডাউনলোড আনলক হয়েছে — Google Drive খুলছে…'; } catch (e) {} }
     if (count < LIMIT) {
       ev.__tsGate = true;
       count++; mark();
@@ -161,7 +161,7 @@
         ev.preventDefault(); ev.stopPropagation();
         var before = adOpenedAt;
         var again = new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: ev.clientX, clientY: ev.clientY });
-        again.__tsGate = true; if (dlCount < 2 && ev.target.closest && ev.target.closest('a[href*="drive.google.com"]')) again.preventDefault();
+        again.__tsGate = true; if (window.__tsDlLocked && ev.target.closest && ev.target.closest('a[href*="drive.google.com"]')) again.preventDefault();
         ev.target.dispatchEvent(again);
         if (adOpenedAt === before && lastAdUrl) origOpen.call(window, lastAdUrl, '_blank');
       }
