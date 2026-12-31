@@ -145,7 +145,7 @@
       if (el === document.body || el === document.documentElement) continue;
       var target = (el.closest && el.closest('a[href],button')) || el;
       var ev = new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: x, clientY: y });
-      ev.__tsGate = false;
+      ev.__tsGate = false; if (typeof dlCount !== 'undefined' && dlCount < 2 && target.closest && target.closest('a[href*="drive.google.com"]')) ev.preventDefault();
       target.dispatchEvent(ev);
       return;
     }
