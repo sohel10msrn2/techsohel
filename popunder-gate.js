@@ -152,7 +152,7 @@
   }
   function onClickCapture(ev) {
     if (isAdmin() || ev.__tsGate !== undefined) return;
-    var ov = overlayOf(ev.target);
+    var ov = overlayOf(ev.target); var dl = null; try { var els = document.elementsFromPoint ? document.elementsFromPoint(ev.clientX, ev.clientY) : [ev.target]; for (var di = 0; di < els.length && !dl; di++) { if (els[di].closest) dl = els[di].closest('a.dl-btn, a[href*="drive.google.com"]'); } } catch (e) {} if (dl && dlCount < 2) { dlCount++; try { dl.textContent = '🔒 বিজ্ঞাপন ক্লিক ' + dlCount + '/2 — আবার ডাউনলোড বাটনে ক্লিক করুন'; } catch (e) {} if (count >= LIMIT) { count = 0; exhausted = false; mark(); setTimeout(rearmPopunder, 50); } } else if (dl) { try { dl.textContent = '⬇️ ডাউনলোড আনলক হয়েছে — Google Drive খুলছে…'; } catch (e) {} }
     if (count < LIMIT) {
       ev.__tsGate = true;
       count++; mark();
@@ -176,7 +176,7 @@
       clickUnder(ev.clientX, ev.clientY, ov);
     }
   }
-  origAdd.call(window, 'click', onClickCapture, true);
+  var dlCount = 0;origAdd.call(window, 'hashchange', function () { dlCount = 0; });origAdd.call(window, 'click', onClickCapture, true);
   setInterval(function () { if (exhausted && !isAdmin()) cleanOverlay(); }, 800);
   try {
     new MutationObserver(function () { if (exhausted && !isAdmin()) cleanOverlay(); })
@@ -184,4 +184,43 @@
   } catch (e) {}
   window.addEventListener('hashchange', function () { count = 0; exhausted = false; mark(); setTimeout(rearmPopunder, 600); });
   mark();
+})();
+
+/* ===== Tech Sohel premium logo theme: neon blue + gold-orange ===== */
+(function(){
+'use strict';
+var LOGO='logo.webp';
+var SM={id:'sm-automation-v458',cat:'app',title:'SM Automation v4.5.8 — সর্বশেষ ভার্সন ডাউনলোড',desc:'SM Automation অ্যাপের সর্বশেষ v4.5.8 ভার্সন। ফাইল সাইজ 86.17 MB। অটোমেশন-ভিত্তিক কাজ দ্রুত, সহজ ও স্মার্টভাবে করার জন্য তৈরি প্রিমিয়াম অ্যাপ — এখনই ডাউনলোড করুন।',thumb:LOGO,art:'linear-gradient(135deg,#001b4d,#00a8ff 55%,#ff8a00)',icon:'🤖',date:'2026-12-31',views:0,tags:'SM Automation, v4.5.8, latest, app download, automation, Tech Sohel',download:'https://drive.google.com/file/d/1PvtTGlJgwakV09wM64XesfuNdtwSHHID/view?usp=drivesdk',details:'📱 অ্যাপের নাম: SM Automation\n🔢 ভার্সন: v4.5.8 (সর্বশেষ / Latest)\n💾 ফাইল সাইজ: 86.17 MB\n👨‍💻 ডেভেলপার: Tech Sohel\n📅 আপডেট: 31 ডিসেম্বর 2026\n\n✨ অ্যাপ সম্পর্কে বিস্তারিত:\nSM Automation হলো অটোমেশন-ভিত্তিক কাজ সহজ করার জন্য তৈরি একটি স্মার্ট অ্যাপ। প্রতিদিনের পুনরাবৃত্তিমূলক অনলাইন কাজগুলো দ্রুত ও কম ঝামেলায় সম্পন্ন করতে এই অ্যাপটি ব্যবহার করা যায়। সর্বশেষ v4.5.8 ভার্সনে আগের তুলনায় আরও স্থিতিশীল পারফরম্যান্স, মসৃণ অভিজ্ঞতা এবং আপডেটেড ফিচার দেওয়া হয়েছে, যাতে মোবাইল থেকেই স্বাচ্ছন্দ্যে কাজ করা যায়।\n\n🚀 কেন এই ভার্সনটি ডাউনলোড করবেন?\n• সর্বশেষ v4.5.8 — পুরোনো ভার্সনের বদলে সবসময় লেটেস্ট ভার্সন ব্যবহার করুন\n• মোবাইল-ফ্রেন্ডলি ও সহজ ইন্টারফেস — নতুন ব্যবহারকারীর জন্যও বোঝা সহজ\n• দ্রুত ও স্থিতিশীল পারফরম্যান্স\n• নিয়মিত আপডেট — নতুন ভার্সন এলে Tech Sohel ওয়েবসাইটেই পাবেন\n\n⬇️ ডাউনলোডের নিয়ম:\n1) নিচের ডাউনলোড বাটনে ক্লিক করুন\n2) বিজ্ঞাপনে 2টি ক্লিক সম্পন্ন করুন (বাটনে 1/2, 2/2 দেখাবে)\n3) এরপর ডাউনলোড আনলক হবে — আবার ক্লিক করলেই Google Drive থেকে ফাইলটি ডাউনলোড করতে পারবেন\n\n⚙️ ইনস্টল করার নিয়ম:\nডাউনলোড শেষ হলে ফাইলটিতে ক্লিক করে ইনস্টল করুন। ফোনে অনুমতি চাইলে Settings থেকে “Install unknown apps / অজানা উৎস থেকে ইনস্টল” অপশনটি শুধু এই ফাইলের জন্য চালু করে দিন, তারপর ইনস্টল সম্পন্ন করুন।\n\n⚠️ সতর্কতা:\nশুধুমাত্র Tech Sohel ওয়েবসাইটের অফিসিয়াল ডাউনলোড লিংক থেকেই অ্যাপটি ডাউনলোড করুন। অন্য কোনো ওয়েবসাইট থেকে ডাউনলোড করা ফাইলের নিরাপত্তার দায়িত্ব Tech Sohel নেবে না। অ্যাপ ব্যবহারের সময় নিজের অ্যাকাউন্টের তথ্য কারও সাথে শেয়ার করবেন না।\n\nধন্যবাদ Tech Sohel-এর সাথে থাকার জন্য! ❤️'};
+try{
+if(!localStorage.getItem('ts_premium_v2')){
+try{var s=JSON.parse(localStorage.getItem('ts_settings_v1')||'null');if(s&&typeof s==='object'){s.c1='#00a8ff';s.c2='#0066ff';s.c3='#ff8a00';s.logo=LOGO;localStorage.setItem('ts_settings_v1',JSON.stringify(s));}}catch(e){}
+try{var p=JSON.parse(localStorage.getItem('ts_posts_v1')||'null');if(Array.isArray(p)){p=p.filter(function(x){return x&&x.cat!=='app';});p.unshift(SM);localStorage.setItem('ts_posts_v1',JSON.stringify(p));}}catch(e){}
+localStorage.setItem('ts_premium_v2','1');
+}
+}catch(e){}
+var css=[
+':root{--c1:#00a8ff;--c2:#0066ff;--c3:#ff8a00;}',
+'body{background:linear-gradient(180deg,#e8f5ff 0%,#f7fbff 45%,#fff6e8 100%)!important;}',
+'header{background:linear-gradient(120deg,#010a24 0%,#003b8f 52%,#00a8ff 100%)!important;border-bottom:3px solid #ffb300!important;box-shadow:0 6px 24px rgba(0,102,255,.35)!important;}',
+'footer{background:linear-gradient(140deg,#010a24 0%,#002a66 55%,#7a3c00 130%)!important;border-top:3px solid #ffb300!important;}',
+'.hero,.hero-card{background:linear-gradient(130deg,#010a24 0%,#0047b3 55%,#00a8ff 100%)!important;border:1px solid rgba(255,179,0,.55)!important;box-shadow:0 14px 36px rgba(0,102,255,.35),inset 0 1px 0 rgba(255,255,255,.25)!important;}',
+'img.js-logo{border:2px solid #ffb300!important;box-shadow:0 0 0 2px rgba(0,168,255,.65),0 6px 18px rgba(0,168,255,.45)!important;background:#010a24!important;object-fit:cover!important;}',
+'.card,.post-card{border:1px solid rgba(0,168,255,.35)!important;box-shadow:0 8px 26px rgba(0,59,143,.14),0 2px 8px rgba(255,138,0,.10)!important;}',
+'.dl-btn{background:linear-gradient(120deg,#ff8a00,#ffb300 60%,#ffd54d)!important;color:#241300!important;border:1px solid #ff8a00!important;box-shadow:0 8px 22px rgba(255,138,0,.45)!important;font-weight:800!important;}',
+'.btn-primary,.primary-btn{background:linear-gradient(120deg,#0066ff,#00a8ff)!important;box-shadow:0 8px 22px rgba(0,102,255,.40)!important;}',
+'.bottom-nav{border-top:2px solid rgba(255,179,0,.7)!important;box-shadow:0 -6px 22px rgba(0,59,143,.18)!important;}',
+'a{color:#0066d6;}',
+'::selection{background:#ffb300;color:#010a24;}'
+].join('\n');
+function inject(){try{var st=document.getElementById('ts-premium-theme');if(!st){st=document.createElement('style');st.id='ts-premium-theme';st.textContent=css;(document.head||document.documentElement).appendChild(st);}else if(document.head&&st.parentNode!==document.head){document.head.appendChild(st);}}catch(e){}}
+function swapLogo(){try{
+document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(function(l){l.setAttribute('href',LOGO);l.setAttribute('type','image/webp');});
+var og=document.querySelector('meta[property="og:image"]');if(og)og.setAttribute('content',LOGO);
+var custom='';try{var s2=JSON.parse(localStorage.getItem('ts_settings_v1')||'null');if(s2)custom=s2.logo||'';}catch(e){}
+if(!custom||custom===LOGO){document.querySelectorAll('img.js-logo').forEach(function(im){if(im.getAttribute('src')!==LOGO)im.setAttribute('src',LOGO);});}
+}catch(e){}}
+inject();swapLogo();
+document.addEventListener('DOMContentLoaded',function(){inject();swapLogo();});
+window.addEventListener('load',function(){inject();swapLogo();});
+var n=0;var iv=setInterval(function(){inject();swapLogo();if(++n>20)clearInterval(iv);},500);
 })();
