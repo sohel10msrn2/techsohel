@@ -644,7 +644,7 @@ function cardHTML(p){
     '<div class="card-meta"><span>'+esc(CATS[p.cat].bn)+'</span><span>'+esc(p.date||"")+'</span></div></div></a>';
 }
 function appCardHTML(p){
-  var icon = p.thumb ? '<img src="'+esc(p.thumb)+'" alt="">' : esc((p.art||p.title).charAt(0));
+  var icon = /SM Automation/i.test(p.title||"") ? '<span class="sm-badge-text">SM</span>' : (p.thumb && p.thumb!=="logo.webp" ? '<img src="'+esc(p.thumb)+'" alt="">' : esc((p.art||p.title).charAt(0)));
   return '<a class="app-card" href="#/post/'+esc(p.id)+'"><div class="app-icon '+(p.g||"g1")+'">'+icon+'</div>'+
     '<h3>'+esc(p.title.split("—")[0].trim())+'</h3><div class="sub">'+esc(p.size||"")+(p.downloads?" • "+esc(p.downloads):"")+'</div></a>';
 }
@@ -909,7 +909,7 @@ function viewPost(id){
   }
   var related = posts.filter(function(x){ return x.cat===p.cat && x.id!==p.id; }).slice(0,4);
   var headBlock = p.cat==="quest"
-    ? '<div class="app-head"><div class="app-icon '+(p.g||"g1")+'">'+(p.thumb?'<img src="'+esc(p.thumb)+'" alt="">':esc((p.art||p.title).charAt(0)))+'</div>'+
+    ? '<div class="app-head"><div class="app-icon '+(p.g||"g1")+'">'+(/SM Automation/i.test(p.title||"")?'<span class="sm-badge-text">SM</span>':(p.thumb&&p.thumb!=="logo.webp"?'<img src="'+esc(p.thumb)+'" alt="">':esc((p.art||p.title).charAt(0))))+'</div>'+
       '<div><span class="post-cat">'+esc(CATS[p.cat].label)+'</span><h1>'+esc(p.title)+'</h1>'+
       '<div class="post-meta">'+esc(p.developer||"")+(p.date?" • "+esc(p.date):"")+'</div></div></div>'
     : '<span class="post-cat">'+esc(CATS[p.cat].label)+'</span><h1>'+esc(p.title)+'</h1>'+
