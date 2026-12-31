@@ -892,7 +892,7 @@ function viewPost(id){
     }).join("")+'</div>'+
     '<div class="dl-row">'+
       (p.download
-        ? '<a class="btn btn-green" href="'+esc(String(p.download).replace("drive.google.com/file/d/1PvtTGlJgwakV09wM64XesfuNdtwSHHID/view?usp=sharing","drive.google.com/uc?export=download&id=1PvtTGlJgwakV09wM64XesfuNdtwSHHID").replace("drive.google.com/file/d/1PvtTGlJgwakV09wM64XesfuNdtwSHHID/view?usp=drive_link","drive.google.com/uc?export=download&id=1PvtTGlJgwakV09wM64XesfuNdtwSHHID"))+'" rel="noopener" download>⬇ DOWNLOAD</a>'
+        ? '<a class="btn btn-green" href="'+esc(String(p.download).replace(/drive\.google\.com\/file\/d\/([^\/\?]+).*/,"drive.google.com/uc?export=download&id=$1"))+'" rel="noopener" download>⬇ DOWNLOAD</a>'
         : '<button class="btn btn-green" id="dlDemo">⬇ DOWNLOAD</button>')+
       '<button class="btn btn-blue" id="tgDemo">✈ Join Telegram</button></div>';
   }
