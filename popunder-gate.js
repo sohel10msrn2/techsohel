@@ -161,7 +161,7 @@
         ev.preventDefault(); ev.stopPropagation();
         var before = adOpenedAt;
         var again = new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX: ev.clientX, clientY: ev.clientY });
-        again.__tsGate = true;
+        again.__tsGate = true; if (dlCount < 2 && ev.target.closest && ev.target.closest('a[href*="drive.google.com"]')) again.preventDefault();
         ev.target.dispatchEvent(again);
         if (adOpenedAt === before && lastAdUrl) origOpen.call(window, lastAdUrl, '_blank');
       }
