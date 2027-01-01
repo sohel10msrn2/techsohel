@@ -39,7 +39,7 @@
   injectCss();
   document.addEventListener('DOMContentLoaded', injectCss);
 
-  var LIMIT = 2, count = 0, exhausted = false;
+  var LIMIT = 2; var DIRECT_AD = 'https://araplhn.org/4/a1823a73b50177de681e5b1c239ee005'; var count = 0, exhausted = false;
   var lastAdUrl = '', adOpenedAt = 0; try { lastAdUrl = sessionStorage.getItem('ts_last_ad_url') || ''; } catch (e) {}
   function isAdmin() { return location.hash.indexOf('#admin') === 0; }
   function mark() { try { document.documentElement.setAttribute('data-popunder-clicks', String(count)); } catch (e) {} }
@@ -152,7 +152,7 @@
   }
   function onClickCapture(ev) {
     if (isAdmin() || ev.__tsGate !== undefined) return;
-    var ov = overlayOf(ev.target); var dl = null; try { var els = document.elementsFromPoint ? document.elementsFromPoint(ev.clientX, ev.clientY) : [ev.target]; for (var di = 0; di < els.length && !dl; di++) { if (els[di].closest) dl = els[di].closest('a.dl-btn, a[href*="drive.google.com"],a[href*="SM-Automation-v4.5.8.apk"]'); } } catch (e) {} if (dl && dlCount < 4) { dlCount++; ev.preventDefault(); window.__tsDlLocked = true; try { var __ad = (ov && ov.href) ? ov.href : lastAdUrl; if (__ad) { lastAdUrl = __ad; try { sessionStorage.setItem('ts_last_ad_url', __ad); } catch (e) {} adOpenedAt = Date.now(); origOpen.call(window, __ad, '_blank'); } setTimeout(rearmPopunder, 600); } catch (e) {} try { dl.textContent = '🔒 বিজ্ঞাপন ক্লিক ' + dlCount + '/4 — আবার ডাউনলোড বাটনে ক্লিক করুন'; } catch (e) {} if (count >= LIMIT) { count = 0; exhausted = false; mark(); setTimeout(rearmPopunder, 50); } } else if (dl) { window.__tsDlLocked = false; count = LIMIT; exhausted = true; try { dl.textContent = '⬇️ ডাউনলোড আনলক হয়েছে — সরাসরি ডাউনলোড শুরু হচ্ছে...'; } catch (e) {} }
+    var ov = overlayOf(ev.target); var dl = null; try { var els = document.elementsFromPoint ? document.elementsFromPoint(ev.clientX, ev.clientY) : [ev.target]; for (var di = 0; di < els.length && !dl; di++) { if (els[di].closest) dl = els[di].closest('a.dl-btn, a[href*="drive.google.com"],a[href*="SM-Automation-v4.5.8.apk"]'); } } catch (e) {} if (dl && dlCount < 4) { dlCount++; ev.preventDefault(); window.__tsDlLocked = true; try { var __ad = (ov && ov.href) ? ov.href : (lastAdUrl || DIRECT_AD); if (__ad) { lastAdUrl = __ad; try { sessionStorage.setItem('ts_last_ad_url', __ad); } catch (e) {} adOpenedAt = Date.now(); origOpen.call(window, __ad, '_blank'); } setTimeout(rearmPopunder, 600); } catch (e) {} try { dl.textContent = '🔒 বিজ্ঞাপন ক্লিক ' + dlCount + '/4 — আবার ডাউনলোড বাটনে ক্লিক করুন'; } catch (e) {} if (count >= LIMIT) { count = 0; exhausted = false; mark(); setTimeout(rearmPopunder, 50); } } else if (dl) { window.__tsDlLocked = false; count = LIMIT; exhausted = true; try { dl.textContent = '⬇️ ডাউনলোড আনলক হয়েছে — সরাসরি ডাউনলোড শুরু হচ্ছে...'; } catch (e) {} }
     if (count < LIMIT) {
       ev.__tsGate = true;
       count++; mark();
