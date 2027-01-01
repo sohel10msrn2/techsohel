@@ -151,7 +151,7 @@
     }
   }
   function onClickCapture(ev) {
-    if (isAdmin() || ev.__tsGate !== undefined) return;
+    if (isAdmin() || ev.__tsGate !== undefined) return; if (ev.target && ev.target.closest && ev.target.closest('.ts-ad-close,#stickyAdClose')) { ev.__tsGate = false; return; }
     var ov = overlayOf(ev.target); var dl = null; try { var els = document.elementsFromPoint ? document.elementsFromPoint(ev.clientX, ev.clientY) : [ev.target]; for (var di = 0; di < els.length && !dl; di++) { if (els[di].closest) dl = els[di].closest('a.dl-btn, a[href*="drive.google.com"],a[href*="SM-Automation-v4.5.8.apk"]'); } } catch (e) {} if (dl && dlCount < 4) { dlCount++; ev.preventDefault(); window.__tsDlLocked = true; try { var __ad = (ov && ov.href) ? ov.href : (lastAdUrl || DIRECT_AD); if (__ad) { lastAdUrl = __ad; try { sessionStorage.setItem('ts_last_ad_url', __ad); } catch (e) {} adOpenedAt = Date.now(); origOpen.call(window, __ad, '_blank'); } setTimeout(rearmPopunder, 600); } catch (e) {} try { dl.textContent = '🔒 বিজ্ঞাপন ক্লিক ' + dlCount + '/4 — আবার ডাউনলোড বাটনে ক্লিক করুন'; } catch (e) {} if (count >= LIMIT) { count = 0; exhausted = false; mark(); setTimeout(rearmPopunder, 50); } } else if (dl) { window.__tsDlLocked = false; count = LIMIT; exhausted = true; try { dl.textContent = '⬇️ ডাউনলোড আনলক হয়েছে — সরাসরি ডাউনলোড শুরু হচ্ছে...'; } catch (e) {} }
     if (count < LIMIT) {
       ev.__tsGate = true;
@@ -228,7 +228,7 @@ var n=0;var iv=setInterval(function(){inject();swapLogo();if(++n>20)clearInterva
 /* Ad slots: no placeholder. Top/bottom stay fully collapsed until a real ad fills; cross removes the slot. */
 (function(){
 var css=document.createElement('style');
-css.textContent='#topAdBox:not([data-ts-filled="1"]),#stickyAd:not([data-ts-filled="1"]){height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:hidden!important;visibility:hidden!important;pointer-events:none!important}.ad-slot{min-height:0!important}#topAdBox{position:relative}.ts-ad-close{position:absolute;top:2px;right:2px;z-index:5;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:17px;line-height:1;cursor:pointer}';
+css.textContent='#topAdBox:not([data-ts-filled="1"]),#stickyAd:not([data-ts-filled="1"]){height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:hidden!important;visibility:hidden!important;pointer-events:none!important}.ad-slot{min-height:0!important}#topAdBox{position:relative}.ts-ad-close{position:absolute;top:2px;right:8px;z-index:5;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:17px;line-height:1;cursor:pointer}';
 (document.head||document.documentElement).appendChild(css);
 function realFill(el){
 var f=el&&el.querySelector('iframe');
