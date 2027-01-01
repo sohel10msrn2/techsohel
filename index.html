@@ -338,7 +338,7 @@ body.bottom-ad-live.ad-closed{padding-bottom:calc(104px + max(env(safe-area-inse
 #nativeAdDirect{max-width:100%}
 #nativeAdDirect iframe,#nativeAdDirect img{max-width:100%} .sticky-ad{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(316px,calc(100% - 16px))!important} .sticky-ad .close{display:none!important} .sm-badge-text{font-weight:900;letter-spacing:.5px;font-size:20px} .app-icon.sm-badge{display:flex;align-items:center;justify-content:center;min-width:56px;min-height:56px;border-radius:16px;background:linear-gradient(135deg,#0b5ed7,#00a86b);color:#fff;font-weight:900;font-size:20px;letter-spacing:.5px;flex:0 0 auto}
 </style>
-<script src="popunder-gate.js?v=adsfix4"></script><!-- Adsterra Popunder -->
+<script src="popunder-gate.js?v=adsfix5"></script><!-- Adsterra Popunder -->
 <script data-cfasync="false" src="https://abscloud.org/1/2659f19d28ec7f1bcc2b2c4c2a9a891d"></script>
 </head>
 <body>
@@ -378,7 +378,7 @@ body.bottom-ad-live.ad-closed{padding-bottom:calc(104px + max(env(safe-area-inse
   </div>
 </div>
 
-<div class="ad-slot" id="topAdBox" aria-label="বিজ্ঞাপন">
+<div class="ad-slot" id="topAdBox" aria-label="Advertisement">
     <div class="ad-direct" id="topAdDirect">
       <!-- Adsterra Banner 728x90 -->
       <script>atOptions={'key':'dda8c869776b1971a9c12a35d54c15d3','format':'iframe','height':90,'width':728,'params':{}};</script>
@@ -388,7 +388,7 @@ body.bottom-ad-live.ad-closed{padding-bottom:calc(104px + max(env(safe-area-inse
 
 <main class="wrap" id="app"></main>
 
-<div class="ad-slot" id="nativeAdBoxStatic" aria-label="বিজ্ঞাপন">
+<div class="ad-slot" id="nativeAdBoxStatic" aria-label="Advertisement">
     <div class="ad-direct" id="nativeAdDirect">
       <!-- Adsterra Native Banner -->
       <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/2b71bc54a9a5e6b026345a27a12fb943"></script>
@@ -420,7 +420,7 @@ body.bottom-ad-live.ad-closed{padding-bottom:calc(104px + max(env(safe-area-inse
 </footer>
 
 <!-- bottom sticky Adsterra Banner 300x250 -->
-<div class="sticky-ad" id="stickyAd" aria-label="বিজ্ঞাপন">
+<div class="sticky-ad" id="stickyAd" aria-label="Advertisement">
   <span class="ad-direct" id="bottomAdDirect">
     <script>atOptions={'key':'9a0ca51cfd9f9f5b3a6b9b47a6c2d1e0','format':'iframe','height':250,'width':300,'params':{}};</script>
     <script src="https://bauval.org/22/9a0ca51cfd9f9f5b3a6b9b47a6c2d1e0"></script>
@@ -580,10 +580,10 @@ function injectGlobalAds(){
   var bottomDirect = document.getElementById("bottomAdDirect");
   if(sticky && bottomDirect){
     if(!settings.ads.bottomBanner.trim()){
-      sticky.classList.remove("hidden");
-      document.body.classList.add("bottom-ad-live");
+      sticky.classList.add("hidden");
+      document.body.classList.remove("bottom-ad-live");
     } else if(settings.ads.bottomBanner.trim() !== DEFAULT_ADS.bottomBanner.trim()){
-      sticky.classList.remove("hidden");
+      sticky.classList.add("hidden");
       injectCode(bottomDirect, settings.ads.bottomBanner);
     }
   }
@@ -716,12 +716,12 @@ menuPanel.addEventListener("click", function(){
 (function(){
   var sticky = document.getElementById("stickyAd");
   document.getElementById("stickyAdClose").addEventListener("click", function(){
-    sticky.classList.remove("hidden");
-    document.body.classList.add("bottom-ad-live");
+    sticky.classList.add("hidden");
+    document.body.classList.remove("bottom-ad-live");
     document.body.classList.add("ad-closed");
   });
   function filled(el){
-    if(!el) return false;
+    if(!el) return false; if(el.getAttribute&&el.getAttribute('data-ts-filled')==='1') return true;
     var nodes = el.querySelectorAll("iframe,img");
     for(var i=0;i<nodes.length;i++){
       var n = nodes[i], src = n.getAttribute("src") || "";
